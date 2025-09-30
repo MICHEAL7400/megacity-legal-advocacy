@@ -1,0 +1,39 @@
+
+## 🛠️ Technology Stack
+
+**Frontend:**
+- HTML5, CSS3, JavaScript (ES6+)
+- Responsive Design (Mobile First)
+- Progressive Web App (PWA) ready
+
+**AI & Integration:**
+- DeepSeek AI for natural language processing
+- Clio Manage API integration
+- LogicGate compliance automation
+- Relativity e-Discovery
+
+**Design:**
+- Modern, accessible UI/UX
+- WCAG 2.1 AA compliant
+- City of Jehovah branding
+
+## 📋 Key Policies Implemented
+
+1. **MegaCity Construction Safety Policy (MCSP)**
+2. **Digital Privacy & Data Protection Policy (MDPDP)**
+3. **Environmental & Social Justice Policy (ESJP)**
+4. **Conflict Resolution & Arbitration Policy (CRAP)**
+5. **Citizen Rights & Advocacy Policy (CRAP2)**
+6. **Governance & Compliance Oversight Policy (GCOP)**
+7. **Ethics & Anti-Corruption Policy (EACP)**
+
+## 🎮 Getting Started
+
+### Prerequisites
+- Modern web browser (Chrome, Firefox, Safari, Edge)
+- Local server for full functionality (optional)
+
+### Installation
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/your-username/city-of-jehovah-legal-portal.git

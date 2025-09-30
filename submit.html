@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Complaint - Citizen Justice Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">⚖️</div>
+            <h1>Submit a Complaint</h1>
+            <p>Help us make our city better</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <a href="index.html">Home</a>
+            <a href="submit.html" class="active">Submit Complaint</a>
+            <a href="status.html">Check Status</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="form-progress">
+            <div class="progress-step active" data-step="1">1. Category</div>
+            <div class="progress-step" data-step="2">2. Details</div>
+            <div class="progress-step" data-step="3">3. Review</div>
+        </div>
+
+        <form id="complaintForm" class="complaint-form">
+            <!-- Step 1: Category -->
+            <div class="form-step active" id="step1">
+                <h2>What type of issue are you reporting?</h2>
+                
+                <div class="category-grid">
+                    <div class="category-card" data-category="housing">
+                        <div class="category-icon">🏠</div>
+                        <h3>Housing & Property</h3>
+                        <p>Illegal evictions, unsafe conditions, rent disputes</p>
+                    </div>
+                    
+                    <div class="category-card" data-category="safety">
+                        <div class="category-icon">🚨</div>
+                        <h3>Public Safety</h3>
+                        <p>Construction hazards, traffic dangers, emergencies</p>
+                    </div>
+                    
+                    <div class="category-card" data-category="environment">
+                        <div class="category-icon">🌳</div>
+                        <h3>Environment</h3>
+                        <p>Pollution, green space issues, illegal dumping</p>
+                    </div>
+                    
+                    <div class="category-card" data-category="digital">
+                        <div class="category-icon">💻</div>
+                        <h3>Digital Privacy</h3>
+                        <p>Data breaches, surveillance, cybersecurity</p>
+                    </div>
+                </div>
+
+                <div class="form-group" style="display: none;" id="urgencyGroup">
+                    <label for="urgency">How urgent is this issue?</label>
+                    <select id="urgency" name="urgency" required>
+                        <option value="">Select urgency level</option>
+                        <option value="low">Low - General concern</option>
+                        <option value="medium">Medium - Needs attention</option>
+                        <option value="high">High - Serious issue</option>
+                        <option value="emergency">Emergency - Immediate danger</option>
+                    </select>
+                </div>
+
+                <button type="button" class="btn btn-primary" onclick="nextStep(2)" id="nextStep1" disabled>Next</button>
+            </div>
+
+            <!-- Step 2: Details -->
+            <div class="form-step" id="step2">
+                <h2>Tell us what happened</h2>
+                
+                <div class="form-group">
+                    <label for="description">Detailed Description *</label>
+                    <textarea id="description" name="description" rows="5" 
+                              placeholder="Please describe the issue in detail. Include dates, locations, and any people involved..." 
+                              required></textarea>
+                    <div class="ai-feedback">
+                        <span class="ai-tag">AI Analysis: </span>
+                        <span id="aiMessage">Start typing for real-time assistance...</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Location Information</label>
+                    <div class="location-group">
+                        <input type="text" id="location" name="location" placeholder="Address or area where this occurred">
+                        <button type="button" class="btn-small" onclick="getLocation()">📍 Use My Location</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="evidence">Upload Evidence (Optional)</label>
+                    <div class="upload-area" id="uploadArea">
+                        <span>📎 Click to upload photos, videos, or documents</span>
+                        <input type="file" id="evidence" name="evidence" multiple accept="image/*,video/*,.pdf" hidden>
+                    </div>
+                    <div id="fileList" class="file-list"></div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(1)">Back</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep(3)">Continue</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Review -->
+            <div class="form-step" id="step3">
+                <h2>Review and Submit</h2>
+                
+                <div class="review-summary">
+                    <h3>Complaint Summary</h3>
+                    <div id="reviewContent">
+                        <div class="review-item">
+                            <span class="review-label">Category:</span>
+                            <span id="reviewCategory">Not selected</span>
+                        </div>
+                        <div class="review-item">
+                            <span class="review-label">Urgency:</span>
+                            <span id="reviewUrgency">Not specified</span>
+                        </div>
+                        <div class="review-item">
+                            <span class="review-label">Location:</span>
+                            <span id="reviewLocation">Not specified</span>
+                        </div>
+                        <div class="review-item">
+                            <span class="review-label">Description:</span>
+                            <div id="reviewDescription" class="description-preview">No description provided</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact">Contact Information (Optional)</label>
+                    <input type="email" id="contact" name="contact" placeholder="email@example.com">
+                    <small>We'll send updates about your case</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox">
+                        <input type="checkbox" id="consent" required>
+                        <span class="checkmark"></span>
+                        I confirm this information is accurate and consent to its processing
+                    </label>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(2)">Back</button>
+                    <button type="submit" class="btn btn-success">Submit Complaint</button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Success Message -->
+        <div id="submissionResult" class="submission-result" style="display: none;">
+            <div class="success-animation">✅</div>
+            <h2>Complaint Submitted Successfully!</h2>
+            <div class="case-number">
+                Your case reference: <strong id="caseNumber">CJ-2025-</strong>
+            </div>
+            
+            <div class="next-steps">
+                <h3>What happens next?</h3>
+                <div class="timeline-preview">
+                    <div class="timeline-item">
+                        <div class="timeline-badge">1</div>
+                        <div class="timeline-content">
+                            <strong>AI Triage (Within 1 hour)</strong>
+                            <p>DeepSeek AI will analyze and categorize your case</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-badge">2</div>
+                        <div class="timeline-content">
+                            <strong>Case Assignment (Within 24 hours)</strong>
+                            <p>Assigned to specialized Legal Officer</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-badge">3</div>
+                        <div class="timeline-content">
+                            <strong>Initial Response (Within 3 days)</strong>
+                            <p>You'll receive our first official update</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <a href="status.html" class="btn btn-primary">Track Your Case</a>
+                <a href="index.html" class="btn btn-secondary">Return Home</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

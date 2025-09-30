@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Status - Citizen Justice Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">⚖️</div>
+            <h1>Case Status Tracker</h1>
+            <p>Monitor your complaint in real-time</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <a href="index.html">Home</a>
+            <a href="submit.html">Submit Complaint</a>
+            <a href="status.html" class="active">Check Status</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="status-search">
+            <h2>Check Your Case Status</h2>
+            <p>Enter your case number to view real-time updates and progress</p>
+            
+            <div class="search-box">
+                <input type="text" id="caseSearch" placeholder="Enter your case number (e.g., CJ-2025-ABC123)" maxlength="20">
+                <button onclick="searchCase()" class="btn btn-primary">Search Case</button>
+            </div>
+
+            <div class="demo-note">
+                <p>💡 <strong>Demo Tip:</strong> Try these sample case numbers:</p>
+                <div class="demo-cases">
+                    <span class="demo-case" onclick="document.getElementById('caseSearch').value = 'CJ-2025-EMERGENCY'">CJ-2025-EMERGENCY</span>
+                    <span class="demo-case" onclick="document.getElementById('caseSearch').value = 'CJ-2025-HOUSING'">CJ-2025-HOUSING</span>
+                    <span class="demo-case" onclick="document.getElementById('caseSearch').value = 'CJ-2025-ENVIRON'">CJ-2025-ENVIRON</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="caseResults" class="case-results" style="display: none;">
+            <!-- Dynamic content will be inserted here by JavaScript -->
+        </section>
+
+        <section class="portal-features">
+            <h2>Portal Features</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">🔔</div>
+                    <h3>Live Notifications</h3>
+                    <p>Get instant updates when your case status changes</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Predictions</h3>
+                    <p>Estimated resolution times powered by DeepSeek AI</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📊</div>
+                    <h3>Progress Analytics</h3>
+                    <p>Track average resolution times for similar cases</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💬</div>
+                    <h3>Direct Messaging</h3>
+                    <p>Communicate directly with your assigned Legal Officer</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 City of Jehovah - Department 23 Legal & Advocacy</p>
+            <p>Powered by Clio • LogicGate • DeepSeek AI</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
